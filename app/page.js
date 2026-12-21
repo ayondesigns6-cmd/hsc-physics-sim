@@ -30,7 +30,7 @@ export default function Home() {
         <span className="pill">
           {bn ? "বাংলাদেশের HSC শিক্ষার্থীদের জন্য" : "For Bangladesh HSC students"}
         </span>
-        <h1>{bn ? "খেলার ছলে পদার্থবিজ্ঞান শেখো 🧪" : "Learn physics by playing with it 🧪"}</h1>
+        <h1>{bn ? "খেলার ছলে পদার্থবিজ্ঞান শেখো" : "Learn physics by exploring it"}</h1>
         <p>
           {bn
             ? "পদার্থবিজ্ঞান ১ম ও ২য় পত্রের ইন্টারেক্টিভ সিমুলেশন, অধ্যায় অনুসারে সাজানো। স্লাইডার নাড়াও, অ্যানিমেশন দেখো, আর সূত্রগুলো জীবন্ত হয়ে উঠতে দেখো।"
@@ -40,7 +40,6 @@ export default function Home() {
 
       <div className="grid">
         <Link href="/first-paper" className="card">
-          <div className="emoji">📘</div>
           <h3>{bn ? firstPaper.label_bn : firstPaper.label}</h3>
           <p>
             {bn
@@ -49,7 +48,6 @@ export default function Home() {
           </p>
         </Link>
         <Link href="/second-paper" className="card">
-          <div className="emoji">📗</div>
           <h3>{bn ? secondPaper.label_bn : secondPaper.label}</h3>
           <p>
             {bn

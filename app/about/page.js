@@ -7,7 +7,7 @@ export default function AboutPage() {
   return (
     <>
       <nav className="breadcrumb">Home › About</nav>
-      <h1 className="section-title" style={{ marginTop: 4 }}>ℹ️ About PhysicsLab BD</h1>
+      <h1 className="section-title" style={{ marginTop: 4 }}>About PhysicsLab BD</h1>
       <div className="sim-explain" style={{ marginTop: 16 }}>
         <p>
           <b>PhysicsLab BD</b> is a free collection of interactive physics

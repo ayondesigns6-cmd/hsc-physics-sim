@@ -25,7 +25,6 @@ export default function TopicGrid({ basePath, topics }) {
       {topics.map((t) => {
         const inner = (
           <>
-            <div className="emoji">{t.emoji}</div>
             <div className="chapter">{chapterLabel(t.chapter)}</div>
             <h3>{bn && t.title_bn ? t.title_bn : t.title}</h3>
             <p>{bn && t.blurb_bn ? t.blurb_bn : t.blurb}</p>

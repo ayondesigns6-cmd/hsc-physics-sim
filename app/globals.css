@@ -1,48 +1,49 @@
 /* ------------------------------------------------------------------
    PhysicsLab BD — global styles
-   One stylesheet for the whole site (kept simple for learning).
+   Formal, academic, lab-instrument inspired design.
+   Palette: slate background, neutral ink text, one accent.
 ------------------------------------------------------------------ */
 
 :root {
-  --bg: #0b1020;
-  --bg-soft: #141a2e;
-  --card: #171f38;
-  --border: #26304f;
-  --text: #e7ecf5;
-  --muted: #9aa6c2;
-  --accent: #5b8cff;
-  --accent-2: #37e0b0;
-  --danger: #ff6b6b;
-  --radius: 14px;
+  --bg: #f8fafc;
+  --bg-soft: #f1f5f9;
+  --card: #ffffff;
+  --border: #e2e8f0;
+  --text: #0f172a;
+  --muted: #64748b;
+  --accent: #0f172a;
+  --accent-2: #1e293b;
+  --danger: #b42318;
+  --radius: 8px;
 }
 
 * { box-sizing: border-box; }
 
-html, body { padding: 0; margin: 0; }
+html, body { padding: 0; margin: 0; font-size: 16px; }
 
 body {
-  background: radial-gradient(1200px 600px at 70% -10%, #1a2547 0%, var(--bg) 55%);
+  background: var(--bg);
   color: var(--text);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
-    Arial, sans-serif;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial,
+    sans-serif;
   line-height: 1.6;
   min-height: 100vh;
+  -webkit-text-size-adjust: 100%;
 }
 
-a { color: inherit; text-decoration: none; }
+a { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
 
 .container {
   width: 100%;
-  max-width: 1080px;
+  max-width: 1120px;
   margin: 0 auto;
-  padding: 0 20px;
+  padding: 0 24px;
 }
 
 /* ---- Navbar ---- */
 .navbar {
   border-bottom: 1px solid var(--border);
-  background: rgba(11, 16, 32, 0.8);
-  backdrop-filter: blur(8px);
+  background: var(--bg);
   position: sticky;
   top: 0;
   z-index: 10;
@@ -51,123 +52,156 @@ a { color: inherit; text-decoration: none; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-top: 14px;
-  padding-bottom: 14px;
+  padding: 16px 0;
 }
-.brand { font-weight: 800; font-size: 1.15rem; letter-spacing: 0.3px; }
-.brand span { color: var(--accent-2); }
-.nav-links { display: flex; align-items: center; gap: 8px; }
+.brand {
+  font-weight: 700;
+  font-size: 1.125rem;
+  letter-spacing: -0.02em;
+}
+.brand span {
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 0.9rem;
+}
+.nav-links { display: flex; align-items: center; gap: 24px; }
 .nav-links a {
   color: var(--muted);
-  padding: 6px 12px;
-  border-radius: 999px;
-  font-weight: 600;
-  font-size: 0.95rem;
-  transition: background 0.15s, color 0.15s;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  transition: color 0.15s;
+  text-decoration: none;
 }
-.nav-links a:hover { background: var(--bg-soft); color: var(--text); }
-/* The section you're currently viewing. */
-.nav-links a.active { background: var(--bg-soft); color: var(--accent-2); }
+.nav-links a:hover { color: var(--text); }
+.nav-links a.active { color: var(--text); position: relative; }
+.nav-links a.active::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--accent);
+  border-radius: 2px;
+}
 
-/* Hamburger — hidden on desktop, revealed in the mobile media query below. */
+/* Hamburger */
 .nav-toggle {
   display: none;
   border: 1px solid var(--border);
-  background: var(--bg-soft);
+  background: transparent;
   color: var(--text);
   width: 40px;
   height: 40px;
-  border-radius: 10px;
+  border-radius: var(--radius);
   font-size: 1.2rem;
   line-height: 1;
   cursor: pointer;
 }
 .nav-toggle:hover { border-color: var(--accent); }
 
-/* Language toggle button (EN ⇄ বাংলা) */
+/* Language toggle button */
 .lang-toggle {
-  border: 1px solid var(--accent);
-  background: var(--bg-soft);
-  color: var(--accent-2);
-  padding: 6px 14px;
-  border-radius: 999px;
-  font-weight: 700;
-  font-size: 0.9rem;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  padding: 6px 12px;
+  border-radius: var(--radius);
+  font-size: 0.875rem;
+  font-weight: 600;
   cursor: pointer;
-  transition: background 0.15s, color 0.15s;
+  transition: border-color 0.15s, color 0.15s;
 }
-.lang-toggle:hover { background: var(--accent); color: #071022; }
+.lang-toggle:hover { border-color: var(--accent); color: var(--text); }
 
-main.container { padding-top: 28px; padding-bottom: 60px; }
+main.container { padding-top: 32px; padding-bottom: 56px; }
 
 /* ---- Hero (home) ---- */
-.hero { text-align: center; padding: 40px 0 24px; }
-.hero h1 { font-size: 2.4rem; margin: 0 0 12px; line-height: 1.2; }
-.hero p { color: var(--muted); font-size: 1.1rem; max-width: 620px; margin: 0 auto; }
-.hero .pill {
-  display: inline-block;
-  background: var(--bg-soft);
-  border: 1px solid var(--border);
-  color: var(--accent-2);
-  font-weight: 600;
-  font-size: 0.85rem;
-  padding: 4px 12px;
-  border-radius: 999px;
-  margin-bottom: 16px;
+.hero { text-align: center; padding: 60px 0 40px; }
+.hero h1 {
+  font-size: 2.25rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin: 0 0 12px;
+  line-height: 1.2;
+}
+.hero p {
+  color: var(--muted);
+  font-size: 1.125rem;
+  max-width: 640px;
+  margin: 0 auto;
 }
 
 /* ---- Cards ---- */
-.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-top: 24px; }
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 24px; }
 .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 20px; }
 
 .card {
-  display: block;
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 22px;
-  transition: transform 0.15s, border-color 0.15s;
+  padding: 24px;
+  transition: border-color 0.15s;
+  text-decoration: none;
 }
-.card:hover { transform: translateY(-3px); border-color: var(--accent); }
-.card .emoji { font-size: 1.8rem; }
-.card h3 { margin: 10px 0 6px; font-size: 1.2rem; }
-.card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
-.card .chapter { color: var(--accent); font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
-.card.soon { opacity: 0.55; }
+.card:hover { border-color: var(--accent); }
+.card h3 { margin: 8px 0 6px; font-size: 1.125rem; font-weight: 600; }
+.card p { margin: 0; color: var(--muted); font-size: 0.9375rem; }
+.card .chapter {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
 .card .badge {
-  display: inline-block; margin-top: 10px; font-size: 0.75rem; font-weight: 700;
-  padding: 2px 8px; border-radius: 999px; background: var(--bg-soft); color: var(--muted);
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--bg-soft);
+  color: var(--muted);
 }
 
-.section-title { margin: 40px 0 6px; font-size: 1.5rem; }
-.section-sub { color: var(--muted); margin: 0; }
+/* ---- Section titles ---- */
+.section-title { margin: 48px 0 8px; font-size: 1.5rem; font-weight: 600; }
+.section-sub { color: var(--muted); margin: 0; font-size: 1rem; }
 
 /* ---- Breadcrumb ---- */
-.breadcrumb { color: var(--muted); font-size: 0.9rem; margin-bottom: 6px; }
+.breadcrumb { color: var(--muted); font-size: 0.875rem; margin-bottom: 12px; }
 .breadcrumb a:hover { color: var(--text); }
 
 /* ---- Simulation layout ---- */
-.sim-title { font-size: 1.9rem; margin: 4px 0 20px; }
+.sim-title {
+  font-size: 1.875rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin: 0 0 24px;
+}
+
 .sim-grid {
   display: grid;
   grid-template-columns: 1fr 300px;
-  gap: 20px;
+  gap: 32px;
   align-items: start;
 }
+
 .sim-canvas-wrap {
   background: var(--bg-soft);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 12px;
+  padding: 16px;
 }
-/* Canvas scales to fit any screen — the drawing keeps its 640×420 aspect
-   while shrinking to the phone's width so nothing gets cut off. */
 .sim-canvas-wrap canvas {
   width: 100%;
   max-width: 100%;
   height: auto;
   display: block;
-  border-radius: 8px;
+  border-radius: 6px;
   touch-action: manipulation;
 }
 
@@ -175,82 +209,93 @@ main.container { padding-top: 28px; padding-bottom: 60px; }
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 18px;
+  padding: 24px;
 }
-.sim-controls h3 { margin: 0 0 14px; font-size: 1.05rem; }
+.sim-controls h3 { margin: 0 0 16px; font-size: 1.0625rem; }
 
 /* ---- Slider control ---- */
-.control { margin-bottom: 16px; }
-.control label { display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 6px; }
-.control label b { color: var(--accent-2); }
+.control { margin-bottom: 20px; }
+.control label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.875rem;
+  margin-bottom: 4px;
+}
+.control label b { color: var(--accent); }
 .control input[type="range"] { width: 100%; accent-color: var(--accent); }
 
 /* ---- Buttons ---- */
-.btn-row { display: flex; gap: 10px; margin-top: 4px; }
+.btn-row { display: flex; gap: 12px; margin-top: 8px; }
 .btn {
   flex: 1;
   border: 1px solid var(--border);
   background: var(--bg-soft);
   color: var(--text);
-  padding: 9px 12px;
-  border-radius: 10px;
-  font-weight: 700;
+  padding: 10px 16px;
+  border-radius: var(--radius);
+  font-weight: 600;
+  font-size: 0.875rem;
   cursor: pointer;
-  font-size: 0.95rem;
+  transition: background 0.15s, border-color 0.15s;
 }
-.btn:hover { border-color: var(--accent); }
-.btn.primary { background: var(--accent); border-color: var(--accent); color: #071022; }
+.btn:hover { border-color: var(--accent); background: var(--card); }
+.btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #f8fafc;
+}
+.btn.primary:hover { background: #1e293b; border-color: #1e293b; }
 
 /* ---- Live results ---- */
-.results { margin-top: 18px; border-top: 1px solid var(--border); padding-top: 14px; }
-.results .row { display: flex; justify-content: space-between; font-size: 0.95rem; padding: 3px 0; }
-.results .row b { color: var(--accent-2); }
+.results { margin-top: 24px; border-top: 1px solid var(--border); padding-top: 16px; }
+.results .row { display: flex; justify-content: space-between; font-size: 0.875rem; padding: 4px 0; }
+.results .row b { color: var(--accent); }
+.results .row.head { border-top: 1px dashed var(--border); margin-top: 8px; padding-top: 8px; color: var(--muted); }
 
-/* ---- Case selector (segmented buttons) + fields ---- */
-.seg { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+/* ---- Case selector ---- */
+.seg { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
 .seg button {
   flex: 1 1 auto;
   border: 1px solid var(--border);
   background: var(--bg-soft);
   color: var(--muted);
-  padding: 7px 8px;
-  border-radius: 9px;
-  font-weight: 700;
-  font-size: 0.82rem;
+  padding: 7px 10px;
+  border-radius: var(--radius);
+  font-weight: 600;
+  font-size: 0.8125rem;
   cursor: pointer;
 }
-.seg button.active { background: var(--accent); border-color: var(--accent); color: #071022; }
-.case-desc { font-size: 0.86rem; color: var(--muted); margin: -4px 0 14px; }
-.note { margin-top: 10px; font-size: 0.85rem; color: var(--danger); }
-.results .row.head { border-top: 1px dashed var(--border); margin-top: 6px; padding-top: 8px; color: var(--muted); }
+.seg button.active { background: var(--accent); border-color: var(--accent); color: #f8fafc; }
+.case-desc { font-size: 0.8125rem; color: var(--muted); margin: -4px 0 16px; }
+.note { margin-top: 10px; font-size: 0.75rem; color: var(--danger); }
 
 /* ---- Explanation ---- */
 .sim-explain {
-  margin-top: 26px;
+  margin-top: 32px;
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 22px;
+  padding: 24px;
 }
 .sim-explain h2 { margin-top: 0; font-size: 1.25rem; }
 .formula {
   background: var(--bg);
   border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 12px 16px;
+  border-radius: 8px;
+  padding: 14px 18px;
   font-family: "SFMono-Regular", Consolas, monospace;
   color: var(--accent-2);
   overflow-x: auto;
-  margin-top: 12px;
+  margin-top: 16px;
 }
 
 /* ---- Textbook-style maths (KaTeX) ---- */
 .formula-math {
   background: var(--bg);
   border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 14px 16px;
-  margin-top: 12px;
+  border-radius: 8px;
+  padding: 16px 18px;
+  margin-top: 16px;
 }
 .formula-row {
   overflow-x: auto;
@@ -261,27 +306,27 @@ main.container { padding-top: 28px; padding-bottom: 60px; }
    and stop them adding big outer margins inside our box. */
 .formula-math .katex-display { margin: 0; text-align: left; }
 .formula-math .katex-display > .katex { text-align: left; white-space: nowrap; }
-.formula-math .katex { color: var(--text); font-size: 1.12em; }
+.formula-math .katex { color: var(--text); font-size: 1.125em; }
 
 /* ---- Ask the AI tutor ---- */
 .ask-ai {
-  margin-top: 20px;
+  margin-top: 28px;
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 22px;
+  padding: 24px;
 }
-.ask-ai h2 { margin: 0 0 4px; font-size: 1.2rem; }
-.ask-sub { margin: 0 0 14px; color: var(--muted); font-size: 0.95rem; }
-.ask-row { display: flex; gap: 10px; }
+.ask-ai h2 { margin: 0 0 6px; font-size: 1.2rem; }
+.ask-sub { margin: 0 0 14px; color: var(--muted); font-size: 0.9375rem; }
+.ask-row { display: flex; gap: 12px; }
 .ask-input {
   flex: 1;
   background: var(--bg);
   border: 1px solid var(--border);
   color: var(--text);
-  border-radius: 10px;
-  padding: 10px 12px;
-  font-size: 0.95rem;
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  font-size: 0.9375rem;
 }
 .ask-input:focus { outline: none; border-color: var(--accent); }
 .ask-ai .btn { flex: 0 0 auto; }
@@ -292,7 +337,7 @@ main.container { padding-top: 28px; padding-bottom: 60px; }
   color: var(--muted);
   border-radius: 999px;
   padding: 5px 12px;
-  font-size: 0.82rem;
+  font-size: 0.8125rem;
   cursor: pointer;
 }
 .ask-chip:hover:not(:disabled) { border-color: var(--accent); color: var(--text); }
@@ -301,8 +346,8 @@ main.container { padding-top: 28px; padding-bottom: 60px; }
   background: var(--bg);
   border: 1px solid var(--border);
   border-left: 3px solid var(--accent-2);
-  border-radius: 10px;
-  padding: 14px 16px;
+  border-radius: 8px;
+  padding: 16px 18px;
   white-space: pre-wrap;
   line-height: 1.65;
 }
@@ -313,8 +358,8 @@ main.container { padding-top: 28px; padding-bottom: 60px; }
 .sim-nav {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin-top: 24px;
+  gap: 16px;
+  margin-top: 32px;
 }
 .sim-nav-link {
   display: flex;
@@ -323,38 +368,47 @@ main.container { padding-top: 28px; padding-bottom: 60px; }
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 14px 16px;
-  transition: transform 0.15s, border-color 0.15s;
+  padding: 16px;
+  transition: border-color 0.15s;
+  text-decoration: none;
 }
-.sim-nav-link:hover { transform: translateY(-2px); border-color: var(--accent); }
+.sim-nav-link:hover { border-color: var(--accent); }
 .sim-nav-link.next { text-align: right; align-items: flex-end; }
-.sim-nav-dir { color: var(--muted); font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
-.sim-nav-title { color: var(--text); font-weight: 700; font-size: 1rem; }
+.sim-nav-dir {
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.sim-nav-title { color: var(--text); font-weight: 600; font-size: 1rem; }
 
 /* ---- Footer ---- */
 .footer {
   border-top: 1px solid var(--border);
   color: var(--muted);
   text-align: center;
-  padding: 24px 20px;
-  font-size: 0.9rem;
+  padding: 32px 20px;
+  font-size: 0.875rem;
 }
+.footer a { color: var(--muted); text-decoration: none; }
+.footer a:hover { color: var(--text); }
 
 /* ---- Mobile ---- */
-@media (max-width: 760px) {
-  .hero { padding: 24px 0 16px; }
-  .hero h1 { font-size: 1.8rem; }
+@media (max-width: 768px) {
+  .hero { padding: 40px 0 32px; }
+  .hero h1 { font-size: 1.75rem; }
   .hero p { font-size: 1rem; }
-  .grid { grid-template-columns: 1fr; gap: 14px; }
+  .grid { grid-template-columns: 1fr; gap: 16px; }
   .grid-3 { grid-template-columns: 1fr; gap: 14px; }
   /* Stack the animation on top and the controls below it. */
   .sim-grid { grid-template-columns: 1fr; }
   .sim-title { font-size: 1.5rem; }
-  .sim-canvas-wrap { padding: 8px; }
-  .sim-controls { padding: 14px; }
-  .sim-explain { padding: 16px; }
-  .formula { font-size: 0.85rem; }
-  .section-title { font-size: 1.3rem; }
+  .sim-canvas-wrap { padding: 10px; }
+  .sim-controls { padding: 20px; }
+  .sim-explain { padding: 18px; }
+  .formula { font-size: 0.8125rem; padding: 12px 14px; }
+  .section-title { font-size: 1.25rem; }
 
   /* Show the hamburger and turn the links into a drop-down panel. */
   .nav-toggle { display: inline-flex; align-items: center; justify-content: center; }
@@ -367,9 +421,8 @@ main.container { padding-top: 28px; padding-bottom: 60px; }
     flex-direction: column;
     align-items: stretch;
     gap: 4px;
-    padding: 10px 20px 16px;
-    background: rgba(11, 16, 32, 0.98);
-    backdrop-filter: blur(8px);
+    padding: 16px 24px 20px;
+    background: var(--bg-soft);
     border-bottom: 1px solid var(--border);
   }
   .nav-links.open { display: flex; }
@@ -378,11 +431,11 @@ main.container { padding-top: 28px; padding-bottom: 60px; }
   .nav-links .lang-toggle { margin-top: 6px; padding: 12px 14px; text-align: center; }
 }
 
-@media (max-width: 460px) {
-  .container { padding: 0 14px; }
-  .brand { font-size: 1.05rem; }
-  .sim-title { font-size: 1.3rem; }
-  .formula { font-size: 0.78rem; padding: 10px 12px; }
+@media (max-width: 480px) {
+  .container { padding: 0 16px; }
+  .brand { font-size: 1rem; }
+  .sim-title { font-size: 1.25rem; }
+  .formula { font-size: 0.75rem; padding: 10px 12px; }
   /* Stack prev/next so the titles never get cramped. */
   .sim-nav { grid-template-columns: 1fr; }
   .sim-nav-link.next { text-align: left; align-items: flex-start; }

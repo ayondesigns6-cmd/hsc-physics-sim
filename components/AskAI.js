@@ -43,7 +43,7 @@ export default function AskAI({ topic }) {
 
   return (
     <section className="ask-ai">
-      <h2>{bn ? "🤖 AI শিক্ষককে জিজ্ঞেস করো" : "🤖 Ask the AI tutor"}</h2>
+      <h2>{bn ? "AI শিক্ষককে জিজ্ঞেস করো" : "Ask the AI tutor"}</h2>
       <p className="ask-sub">
         {bn
           ? "এই সিমুলেশন নিয়ে যেকোনো প্রশ্ন করো — সহজ ভাষায় উত্তর পাবে।"

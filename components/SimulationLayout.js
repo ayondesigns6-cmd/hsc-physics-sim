@@ -51,12 +51,11 @@ export default function SimulationLayout({
       </div>
 
       <section className="sim-explain">
-        <h2>{bn ? "📖 পদার্থবিজ্ঞান" : "📖 The Physics"}</h2>
+        <h2>{bn ? "পদার্থবিজ্ঞান" : "The Physics"}</h2>
         {body}
       </section>
 
-      {/* Strip a leading emoji from the title so the AI gets a clean topic. */}
-      <AskAI topic={title.replace(/^[^\p{L}]+/u, "").trim() || title} />
+      <AskAI topic={title} />
 
       {/* Step to the previous / next simulation in this paper. */}
       {(prev || next) && (
@@ -64,9 +63,7 @@ export default function SimulationLayout({
           {prev ? (
             <Link href={prev.href} className="sim-nav-link prev">
               <span className="sim-nav-dir">{bn ? "‹ পূর্ববর্তী" : "‹ Previous"}</span>
-              <span className="sim-nav-title">
-                {prev.emoji} {simTitle(prev)}
-              </span>
+              <span className="sim-nav-title">{simTitle(prev)}</span>
             </Link>
           ) : (
             <span />
@@ -74,9 +71,7 @@ export default function SimulationLayout({
           {next ? (
             <Link href={next.href} className="sim-nav-link next">
               <span className="sim-nav-dir">{bn ? "পরবর্তী ›" : "Next ›"}</span>
-              <span className="sim-nav-title">
-                {next.emoji} {simTitle(next)}
-              </span>
+              <span className="sim-nav-title">{simTitle(next)}</span>
             </Link>
           ) : (
             <span />

@@ -17,7 +17,7 @@ export default function PaperMenu({ paper }) {
         {bn ? "হোম" : "Home"} › {paperLabel}
       </nav>
       <h1 className="section-title" style={{ marginTop: 4 }}>
-        {paper.emoji} {paperLabel}
+        {paperLabel}
       </h1>
       <p className="section-sub">
         {bn

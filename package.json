@@ -8,6 +8,11 @@
     "build": "next build",
     "start": "next start"
   },
+  "author": {
+    "name": "Ishmam Ayon",
+    "url": "https://ishmamayon.vercel.app/"
+  },
+  "license": "MIT",
   "dependencies": {
     "katex": "^0.17.0",
     "next": "^16.2.10",

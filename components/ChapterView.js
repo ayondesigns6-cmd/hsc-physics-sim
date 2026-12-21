@@ -34,7 +34,7 @@ export default function ChapterView({ paper, chapter }) {
         {chapterName}
       </nav>
       <h1 className="section-title" style={{ marginTop: 4 }}>
-        {chapter.emoji} {chapterName}
+        {chapterName}
       </h1>
       <p className="section-sub">
         {bn

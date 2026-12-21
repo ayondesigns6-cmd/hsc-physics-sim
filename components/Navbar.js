@@ -6,19 +6,18 @@ import { usePathname } from "next/navigation";
 import { useLanguage } from "./LanguageContext";
 
 // The top navigation bar. Reused on every page via app/layout.js.
-// On phones the links collapse behind a ☰ hamburger button so the bar never
+// On phones the links collapse behind a hamburger menu so the bar never
 // wraps into an untidy pile; on wider screens they always show.
 export default function Navbar() {
   const { lang, toggle } = useLanguage();
   const pathname = usePathname();
-  const [open, setOpen] = useState(false); // mobile menu open?
+  const [open, setOpen] = useState(false);
 
   const t =
     lang === "bn"
       ? { first: "১ম পত্র", second: "২য় পত্র", about: "পরিচিতি" }
       : { first: "1st Paper", second: "2nd Paper", about: "About" };
 
-  // Highlight the section you're currently in.
   const links = [
     { href: "/first-paper", label: t.first },
     { href: "/second-paper", label: t.second },
@@ -30,10 +29,9 @@ export default function Navbar() {
     <header className="navbar">
       <div className="navbar-inner container">
         <Link href="/" className="brand" onClick={() => setOpen(false)}>
-          🧪 PhysicsLab <span>BD</span>
+          PhysicsLab <span>BD</span>
         </Link>
 
-        {/* Hamburger — only visible on small screens (see globals.css). */}
         <button
           className="nav-toggle"
           onClick={() => setOpen((v) => !v)}
@@ -54,7 +52,6 @@ export default function Navbar() {
               {l.label}
             </Link>
           ))}
-          {/* Flip the whole site between English and Bangla. */}
           <button
             className="lang-toggle"
             onClick={toggle}

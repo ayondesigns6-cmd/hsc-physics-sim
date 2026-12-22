@@ -1,4 +1,4 @@
-# 🧪 PhysicsLab BD — Project Blueprint
+# 🧪 HSC Physics — Project Blueprint
 
 Interactive physics simulations for Bangladesh **HSC** students, covering
 Physics **1st paper** and **2nd paper** topics. Built with **Next.js**.
@@ -69,7 +69,7 @@ simulations; the simulations keep flat URLs so links never break.
 
 ```
 ┌────────────────────────────────────────────┐
-│  PhysicsLab BD        [1st Paper][2nd Paper]│  top nav
+│  HSC Physics        [1st Paper][2nd Paper]│  top nav
 ├────────────────────────────────────────────┤
 │  Projectile Motion                          │  title
 │  1st Paper › Motion                          │  breadcrumb

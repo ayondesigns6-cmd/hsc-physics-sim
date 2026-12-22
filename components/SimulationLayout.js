@@ -4,7 +4,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLanguage } from "./LanguageContext";
 import { findSimNeighbours } from "../data/topics";
-import AskAI from "./AskAI";
 
 // The shared template for EVERY simulation page:
 //   animation (left) + controls (right) + explanation (below).
@@ -54,8 +53,6 @@ export default function SimulationLayout({
         <h2>{bn ? "পদার্থবিজ্ঞান" : "The Physics"}</h2>
         {body}
       </section>
-
-      <AskAI topic={title} />
 
       {/* Step to the previous / next simulation in this paper. */}
       {(prev || next) && (

@@ -1,6 +1,6 @@
 <div align="center">
 
-# PhysicsLab BD
+# HSC Physics
 
 **Interactive physics simulations for Bangladesh HSC students.**
 

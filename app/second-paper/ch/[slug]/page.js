@@ -12,7 +12,7 @@ export async function generateMetadata({ params }) {
   const ch = findChapter(secondPaper, slug);
   if (!ch) return {};
   return {
-    title: `${ch.name} — Physics 2nd Paper — PhysicsLab BD`,
+    title: `${ch.name} — Physics 2nd Paper — HSC Physics`,
     description: `${ch.name} simulations for HSC Physics 2nd paper: ${ch.blurb}`,
   };
 }

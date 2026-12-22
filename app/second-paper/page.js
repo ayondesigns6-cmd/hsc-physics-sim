@@ -2,7 +2,7 @@ import PaperMenu from "../../components/PaperMenu";
 import { secondPaper } from "../../data/topics";
 
 export const metadata = {
-  title: "Physics 2nd Paper Simulations — PhysicsLab BD",
+  title: "Physics 2nd Paper Simulations — HSC Physics",
   description:
     "Interactive Physics 2nd paper simulations for HSC, chapter by chapter: " +
     "thermodynamics, electricity, magnetism, optics, modern physics and astrophysics.",

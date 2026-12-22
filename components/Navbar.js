@@ -29,7 +29,7 @@ export default function Navbar() {
     <header className="navbar">
       <div className="navbar-inner container">
         <Link href="/" className="brand" onClick={() => setOpen(false)}>
-          PhysicsLab <span>BD</span>
+          HSC Physics
         </Link>
 
         <button

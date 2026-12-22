@@ -7,14 +7,14 @@ import { LanguageProvider } from "../components/LanguageContext";
 // results — the start of "SEO". Each page can override it.
 export const metadata = {
   title: {
-    template: "%s | PhysicsLab BD",
-    default: "PhysicsLab BD — Interactive HSC Physics Simulations",
+    template: "%s | HSC Physics",
+    default: "HSC Physics — Interactive Simulations",
   },
   description:
     "Free interactive physics simulations for Bangladesh HSC students, covering Physics 1st and 2nd paper topics.",
   metadataBase: new URL("https://ishmamayon.vercel.app/"),
   openGraph: {
-    title: "PhysicsLab BD — Interactive HSC Physics Simulations",
+    title: "HSC Physics — Interactive Simulations",
     description:
       "Interactive physics simulations for Bangladesh HSC students. Covers Physics 1st and 2nd paper topics with live Canvas animations and rendered formulas.",
     type: "website",
@@ -31,9 +31,14 @@ export default function RootLayout({ children }) {
           <main className="container">{children}</main>
           <footer className="footer">
             <div className="footer-inner">
-              <span>Developed by Ishmam Ayon</span>
-              <a href="https://ishmamayon.vercel.app/" target="_blank" rel="noopener noreferrer">
-                ishmamayon.vercel.app
+              <span>Developed by </span>
+              <a href="https://ishmamayon.vercel.app/" target="_blank" rel="noopener noreferrer" className="dev-link">
+                Ishmam Ayon
+                <svg className="external-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
               </a>
             </div>
           </footer>

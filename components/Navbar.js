@@ -16,13 +16,14 @@ export default function Navbar() {
 
   const t =
     lang === "bn"
-      ? { first: "১ম পত্র", second: "২য় পত্র", about: "পরিচিতি" }
-      : { first: "1st Paper", second: "2nd Paper", about: "About" };
+      ? { first: "১ম পত্র", second: "২য় পত্র", about: "পরিচিতি", feedback: "মতামত" }
+      : { first: "1st Paper", second: "2nd Paper", about: "About", feedback: "Feedback" };
 
   const links = [
     { href: "/first-paper", label: t.first },
     { href: "/second-paper", label: t.second },
     { href: "/about", label: t.about },
+    { href: "/feedback", label: t.feedback },
   ];
   const isActive = (href) => pathname === href || pathname.startsWith(href + "/");
 

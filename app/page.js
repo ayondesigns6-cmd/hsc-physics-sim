@@ -1,9 +1,10 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import TopicGrid from "../components/TopicGrid";
+import ChapterGrid from "../components/ChapterGrid";
 import HeroCanvas from "../components/HeroCanvas";
-import ChapterThumb from "../components/ChapterThumb";
 import { firstPaper, secondPaper } from "../data/topics";
 import { useLanguage } from "../components/LanguageContext";
 
@@ -12,78 +13,138 @@ const bnNum = (n) => String(n).replace(/\d/g, (d) => "০১২৩৪৫৬৭�
 export default function Home() {
   const { lang } = useLanguage();
   const bn = lang === "bn";
+  const [activePaper, setActivePaper] = useState("first");
 
-  // A few featured simulations, pulled from the chapter data by slug.
-  const pick = (paper, slugs) =>
-    paper.chapters
+  const isFirst = activePaper === "first";
+  const paper = isFirst ? firstPaper : secondPaper;
+
+  const pick = (p, slugs) =>
+    p.chapters
       .flatMap((c) => c.sims)
       .filter((s) => slugs.includes(s.slug))
       .map((s) => ({ ...s, ready: true, chapter: "" }));
 
-  const featuredFirst = pick(firstPaper, ["projectile-motion", "orbits", "waves"]);
-  const featuredSecond = pick(secondPaper, ["ohms-law", "lens", "hubble-law"]);
+  const featured = isFirst
+    ? pick(firstPaper, ["projectile-motion", "orbits", "waves"])
+    : pick(secondPaper, ["ohms-law", "lens", "hubble-law"]);
 
-  const countSims = (paper) => paper.chapters.reduce((n, c) => n + c.sims.length, 0);
+  const countSims = (p) => p.chapters.reduce((n, c) => n + c.sims.length, 0);
   const num = (n) => (bn ? bnNum(n) : n);
+  const totalChapters = firstPaper.chapters.length + secondPaper.chapters.length;
+  const totalSims = countSims(firstPaper) + countSims(secondPaper);
 
   return (
     <>
       <section className="hero">
         <HeroCanvas />
         <div className="hero-content">
-          <span className="pill">
+          <div className="hero-eyebrow">
             {bn ? "বাংলাদেশের HSC শিক্ষার্থীদের জন্য" : "For Bangladesh HSC students"}
-          </span>
-          <h1>{bn ? "খেলার ছলে পদার্থবিজ্ঞান শেখো" : "Learn physics by exploring it"}</h1>
+          </div>
+          <h1>
+            {bn
+              ? "খেলার ছলে পদার্থবিজ্ঞান শেখো"
+              : "See every equation move before your eyes"}
+          </h1>
           <p>
             {bn
-              ? "পদার্থবিজ্ঞান ১ম ও ২য় পত্রের ইন্টারেক্টিভ সিমুলেশন, অধ্যায় অনুসারে সাজানো। স্লাইডার নাড়াও, অ্যানিমেশন দেখো, আর সূত্রগুলো জীবন্ত হয়ে উঠতে দেখো।"
-              : "Interactive simulations for Physics 1st & 2nd paper, organised chapter by chapter. Move the sliders, watch the animation, and see the formulas come alive."}
+              ? `এনসিটিবি সিলেবাসের ${num(totalChapters)}টি অধ্যায় জুড়ে ${num(totalSims)}টি ইন্টারেক্টিভ সিমুলেশন। স্লাইডার পরিবর্তন করো, লাইভ অ্যানিমেশন দেখো, আর সূত্রগুলোর প্রকৃত অর্থ অনুধাবন করো।`
+              : `${totalSims} interactive simulations across all ${totalChapters} NCTB chapters. Adjust sliders, observe real-time motion, and build intuition directly from the equations.`}
           </p>
+          <div className="hero-actions">
+            <a
+              href="#explorer"
+              className={`hero-cta ${isFirst ? "cta-first" : "cta-second"}`}
+            >
+              {bn ? "সিমুলেশন দেখো" : "Explore simulations"}
+            </a>
+            <Link
+              href={paper.path}
+              className="hero-link"
+            >
+              {bn
+                ? `${paper.label_bn} সূচিপত্র →`
+                : `Browse ${paper.label} →`}
+            </Link>
+          </div>
+          <div className="hero-meta">
+            <span>
+              {bn
+                ? `${num(totalChapters)}টি অধ্যায়`
+                : `${totalChapters} chapters`}
+            </span>
+            <span className="hero-dot" aria-hidden="true">·</span>
+            <span>
+              {bn
+                ? `${num(totalSims)}টি সিমুলেশন`
+                : `${totalSims} simulations`}
+            </span>
+            <span className="hero-dot" aria-hidden="true">·</span>
+            <span>{bn ? "EN ও বাংলা" : "EN & Bangla"}</span>
+          </div>
         </div>
       </section>
 
-      <section className="home-band home-band-white">
-        <div className="grid">
-          <div className="paper-first">
-            <Link href="/first-paper" className="card card-thumb">
-              <ChapterThumb slug="paper-first" paper="first" compact />
-              <div className="card-body">
-                <h3>{bn ? firstPaper.label_bn : firstPaper.label}</h3>
-                <p>
-                  {bn
-                    ? `${num(firstPaper.chapters.length)}টি অধ্যায় · ${num(countSims(firstPaper))}টি সিমুলেশন — গতি, শক্তি, মহাকর্ষ, তরঙ্গ ও আরও অনেক কিছু।`
-                    : `${firstPaper.chapters.length} chapters · ${countSims(firstPaper)} simulations — motion, energy, gravitation, waves and more.`}
-                </p>
-              </div>
+      <section id="explorer" className="home-band home-band-white">
+        <div className="explorer-header">
+          <div>
+            <h2 className="section-title" style={{ margin: 0 }}>
+              {bn ? "বিষয় নির্বাচন করো" : "Choose a paper"}
+            </h2>
+            <p className="section-sub" style={{ margin: "4px 0 0" }}>
+              {bn
+                ? `${num(paper.chapters.length)}টি অধ্যায় · ${num(countSims(paper))}টি সিমুলেশন`
+                : `${paper.chapters.length} chapters · ${countSims(paper)} simulations`}
+            </p>
+          </div>
+
+          <div className="paper-switch" role="tablist" aria-label={bn ? "পত্র নির্বাচন" : "Select paper"}>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={isFirst}
+              className={`paper-switch-btn ${isFirst ? "active-first" : ""}`}
+              onClick={() => setActivePaper("first")}
+            >
+              {bn ? "১ম পত্র" : "1st Paper"}
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={!isFirst}
+              className={`paper-switch-btn ${!isFirst ? "active-second" : ""}`}
+              onClick={() => setActivePaper("second")}
+            >
+              {bn ? "২য় পত্র" : "2nd Paper"}
+            </button>
+          </div>
+        </div>
+
+        <div className="explorer-block">
+          <div className="explorer-subhead">
+            <h3>{bn ? "জনপ্রিয় সিমুলেশন" : "Popular simulations"}</h3>
+            <Link href={paper.path} className="explorer-all-link">
+              {bn ? "সব অধ্যায় →" : "All chapters →"}
             </Link>
           </div>
-          <div className="paper-second">
-            <Link href="/second-paper" className="card card-thumb">
-              <ChapterThumb slug="paper-second" paper="second" compact />
-              <div className="card-body">
-                <h3>{bn ? secondPaper.label_bn : secondPaper.label}</h3>
-                <p>
-                  {bn
-                    ? `${num(secondPaper.chapters.length)}টি অধ্যায় · ${num(countSims(secondPaper))}টি সিমুলেশন — তড়িৎ, আলোকবিজ্ঞান, আধুনিক পদার্থবিজ্ঞান ও জ্যোতির্পদার্থবিজ্ঞান।`
-                    : `${secondPaper.chapters.length} chapters · ${countSims(secondPaper)} simulations — electricity, optics, modern physics and astrophysics.`}
-                </p>
-              </div>
-            </Link>
-          </div>
+          <TopicGrid basePath={paper.path} topics={featured} showThumbs />
         </div>
       </section>
 
       <section className="home-band home-band-slate">
-        <h2 className="section-title" style={{ marginTop: 0 }}>
-          {bn ? "জনপ্রিয় সিমুলেশন" : "Popular simulations"}
-        </h2>
-        <p className="section-sub">
-          {bn ? "সরাসরি একটি চালু সিমুলেশনে ঢুকে পড়ো।" : "Jump straight into a working simulation."}
-        </p>
-        <TopicGrid basePath="/first-paper" topics={featuredFirst} showThumbs />
-        <div style={{ height: 18 }} />
-        <TopicGrid basePath="/second-paper" topics={featuredSecond} showThumbs />
+        <div className="explorer-subhead" style={{ marginBottom: 18 }}>
+          <div>
+            <h2 className="section-title" style={{ margin: 0 }}>
+              {bn ? `${paper.label_bn} — অধ্যায়সমূহ` : `${paper.label} chapters`}
+            </h2>
+            <p className="section-sub" style={{ margin: "4px 0 0" }}>
+              {bn
+                ? "একটি অধ্যায় বেছে নিয়ে তার সিমুলেশনগুলো খুলো।"
+                : "Select a chapter to open its interactive simulations."}
+            </p>
+          </div>
+        </div>
+        <ChapterGrid basePath={paper.path} chapters={paper.chapters} />
       </section>
     </>
   );

@@ -31,19 +31,52 @@ export default function ProjectileMotionPage() {
     const H = canvas.height;
     ctx.clearRect(0, 0, W, H);
 
-    const margin = 36;
-    const worldW = Math.max(range * 1.1, 5);
-    const worldH = Math.max(maxHeight * 1.3, 3);
+    const margin = 42;
+    // Use a fixed reference scale for speed up to 40 m/s at g = 9.8 m/s² so
+    // raising the speed slider makes the ball visibly launch faster AND farther
+    // instead of auto-shrinking the canvas (which made apparent speed ∝ 1/v).
+    const refRange = (40 * 40) / 9.8; // ~163.3 m
+    const refHeight = (40 * 40) / (2 * 9.8); // ~81.6 m
+    const worldW = Math.max(refRange * 1.06, range * 1.05);
+    const worldH = Math.max(refHeight * 1.12, maxHeight * 1.12);
     // One scale for both axes so the arc isn't distorted.
     const scale = Math.min((W - 2 * margin) / worldW, (H - 2 * margin) / worldH);
     const groundY = H - margin;
     const toPx = (x, y) => [margin + x * scale, groundY - y * scale];
 
-    // ground line
-    ctx.strokeStyle = "#26304f";
+    // subtle horizontal & vertical meter ticks
+    const tickStep = worldW > 240 ? 50 : 25;
+    ctx.strokeStyle = "rgba(15, 23, 42, 0.08)";
+    ctx.lineWidth = 1;
+    ctx.fillStyle = "#64748b";
+    ctx.font = "11px system-ui, -apple-system, sans-serif";
+    ctx.textAlign = "center";
+    for (let x = tickStep; x <= worldW; x += tickStep) {
+      const [px] = toPx(x, 0);
+      if (px > W - margin) break;
+      ctx.beginPath();
+      ctx.moveTo(px, margin * 0.5);
+      ctx.lineTo(px, groundY);
+      ctx.stroke();
+      ctx.fillText(`${x}m`, px, groundY + 16);
+    }
+    ctx.textAlign = "right";
+    for (let y = tickStep; y <= worldH; y += tickStep) {
+      const [, py] = toPx(0, y);
+      if (py < margin * 0.5) break;
+      ctx.beginPath();
+      ctx.moveTo(margin, py);
+      ctx.lineTo(W - margin, py);
+      ctx.stroke();
+      ctx.fillText(`${y}m`, margin - 6, py + 4);
+    }
+
+    // axes
+    ctx.strokeStyle = "#334155";
     ctx.lineWidth = 2;
     ctx.beginPath();
-    ctx.moveTo(margin, groundY);
+    ctx.moveTo(margin, margin * 0.5);
+    ctx.lineTo(margin, groundY);
     ctx.lineTo(W - margin, groundY);
     ctx.stroke();
 
@@ -93,6 +126,7 @@ export default function ProjectileMotionPage() {
       if (t < flightTime) {
         rafRef.current = requestAnimationFrame(step);
       } else {
+        draw(flightTime);
         setRunning(false); // landed
       }
     };

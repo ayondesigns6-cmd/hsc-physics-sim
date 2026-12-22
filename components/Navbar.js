@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLanguage } from "./LanguageContext";
+import Logo from "./Logo";
 
 // The top navigation bar. Reused on every page via app/layout.js.
 // On phones the links collapse behind a hamburger menu so the bar never
@@ -29,7 +30,8 @@ export default function Navbar() {
     <header className="navbar">
       <div className="navbar-inner container">
         <Link href="/" className="brand" onClick={() => setOpen(false)}>
-          HSC Physics
+          <Logo size={28} />
+          <span>Physimul</span>
         </Link>
 
         <button

@@ -7,14 +7,14 @@ import { LanguageProvider } from "../components/LanguageContext";
 // results — the start of "SEO". Each page can override it.
 export const metadata = {
   title: {
-    template: "%s | HSC Physics",
-    default: "HSC Physics — Interactive Simulations",
+    template: "%s | Physimul",
+    default: "Physimul — Interactive Physics Simulations",
   },
   description:
     "Free interactive physics simulations for Bangladesh HSC students, covering Physics 1st and 2nd paper topics.",
   metadataBase: new URL("https://ishmamayon.vercel.app/"),
   openGraph: {
-    title: "HSC Physics — Interactive Simulations",
+    title: "Physimul — Interactive Physics Simulations",
     description:
       "Interactive physics simulations for Bangladesh HSC students. Covers Physics 1st and 2nd paper topics with live Canvas animations and rendered formulas.",
     type: "website",

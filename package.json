@@ -1,8 +1,8 @@
 {
-  "name": "physicslab-bd",
+  "name": "physimul",
   "version": "0.1.0",
   "private": true,
-  "description": "Interactive physics simulations for Bangladesh HSC students (1st & 2nd paper).",
+  "description": "Physimul — interactive physics simulations for Bangladesh HSC students (1st & 2nd paper).",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

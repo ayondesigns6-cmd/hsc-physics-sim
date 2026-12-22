@@ -3,7 +3,7 @@ import { firstPaper } from "../../data/topics";
 
 // Per-page SEO: this title/description helps students find the 1st paper page.
 export const metadata = {
-  title: "Physics 1st Paper Simulations — HSC Physics",
+  title: "Physics 1st Paper Simulations",
   description:
     "Interactive Physics 1st paper simulations for HSC, chapter by chapter: " +
     "measurement, vectors, dynamics, energy, gravitation, matter, SHM, waves and gases.",

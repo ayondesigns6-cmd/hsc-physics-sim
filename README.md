@@ -1,12 +1,12 @@
 <div align="center">
 
-# HSC Physics
+# Physimul
 
 **Interactive physics simulations for Bangladesh HSC students.**
 
 Instead of only reading formulas, students move sliders and watch the physics
 happen — a live animation, the values they control, and the formula behind each
-topic — across **48 simulations** spanning the full NCTB 1st & 2nd paper syllabus.
+topic — across **55 simulations** spanning the full NCTB 1st & 2nd paper syllabus.
 
 ![Next.js](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)
 ![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
@@ -20,7 +20,7 @@ topic — across **48 simulations** spanning the full NCTB 1st & 2nd paper sylla
 
 ## Features
 
-- **48 interactive simulations** across all 21 chapters of the HSC Physics 1st & 2nd paper — each driven by sliders, not static diagrams.
+- **55 interactive simulations** across all 21 chapters of the NCTB 1st & 2nd paper — each driven by sliders, not static diagrams.
 - **Live Canvas animation** — real-time `requestAnimationFrame` loops render the physics as it happens.
 - **Rendered formulas** — equations typeset with KaTeX, the way they appear in the textbook.
 - **Chapter-by-chapter navigation** — pick a paper, then a chapter, then a simulation.

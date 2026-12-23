@@ -2,6 +2,7 @@ import "katex/dist/katex.min.css";
 import "./globals.css";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import IntroSplash from "../components/IntroSplash";
 import { LanguageProvider } from "../components/LanguageContext";
 
 // This metadata is what shows up in the browser tab and in Google search
@@ -28,6 +29,7 @@ export default function RootLayout({ children }) {
     <html lang="en">
       <body>
         <LanguageProvider>
+          <IntroSplash />
           <Navbar />
           <main className="container">{children}</main>
           <Footer />

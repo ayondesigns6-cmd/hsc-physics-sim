@@ -1164,3 +1164,174 @@ main.container { padding-top: 28px; padding-bottom: 56px; }
   .sim-nav { grid-template-columns: 1fr; }
   .sim-nav-link.next { text-align: left; align-items: flex-start; }
 }
+
+/* ---- Signature Intro Splash (~1.9s, plays once per session) ---- */
+.intro-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at center, #FFFFFF 0%, #EEF2F6 75%);
+  cursor: pointer;
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.intro-splash.is-exiting {
+  opacity: 0;
+  transform: translateY(-10px);
+  pointer-events: none;
+}
+
+.intro-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  transform: translateX(0);
+}
+
+/* 0.00s–0.45s: Logo reveals centered with scale(0.92 -> 1);
+   0.45s–0.85s: Glides left as wordmark emerges from its right edge. */
+.intro-logo-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  opacity: 0;
+  transform: translateX(0) scale(0.92);
+  animation:
+    introLogoReveal 0.45s cubic-bezier(0.16, 1, 0.3, 1) 0s forwards,
+    introLogoShift 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.45s forwards;
+}
+
+@keyframes introLogoReveal {
+  from {
+    opacity: 0;
+    transform: translateX(3.85rem) scale(0.92);
+    clip-path: inset(0 0 0 12%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(3.85rem) scale(1);
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes introLogoShift {
+  from {
+    transform: translateX(3.85rem) scale(1);
+  }
+  to {
+    transform: translateX(0) scale(1);
+  }
+}
+
+/* 0.45s–0.85s: Wordmark wipes/slides smoothly right out of the logo */
+.intro-wordmark {
+  display: inline-flex;
+  align-items: baseline;
+  font-size: clamp(2.1rem, 5.4vw, 2.75rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  color: #0F172A;
+  opacity: 0;
+  clip-path: inset(-120% 100% -20% 0);
+  transform: translateX(-0.55rem);
+  animation: introWordReveal 0.42s cubic-bezier(0.22, 1, 0.36, 1) 0.45s forwards;
+}
+
+@keyframes introWordReveal {
+  from {
+    opacity: 0;
+    clip-path: inset(-120% 100% -20% 0);
+    transform: translateX(-0.55rem);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(-120% 0% -20% 0);
+    transform: translateX(0);
+  }
+}
+
+/* Inline wrapper around dotless 'ı' so the emerald dot lands dead-center at any size */
+.intro-i {
+  position: relative;
+  display: inline-block;
+  line-height: 1;
+}
+
+/* 0.80s–1.25s: Emerald particle dot drops under gravity with one subtle ~3px micro-bounce */
+.intro-dot {
+  position: absolute;
+  left: 50%;
+  top: 0.055em;
+  width: 0.195em;
+  height: 0.195em;
+  border-radius: 50%;
+  background: #10B981;
+  opacity: 0;
+  transform: translate(-50%, -1.15em) scale(0.9);
+  animation: introDotDrop 0.46s forwards 0.8s;
+}
+
+@keyframes introDotDrop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -1.15em) scale(0.9);
+    animation-timing-function: cubic-bezier(0.55, 0.055, 0.675, 0.19);
+  }
+  20% {
+    opacity: 1;
+  }
+  62% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1.06, 0.94);
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  80% {
+    opacity: 1;
+    transform: translate(-50%, -3px) scale(0.98, 1.02);
+    animation-timing-function: cubic-bezier(0.55, 0.055, 0.675, 0.19);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+@media (max-width: 480px) {
+  .intro-logo-wrap svg {
+    width: 44px;
+    height: 44px;
+  }
+  @keyframes introLogoReveal {
+    from {
+      opacity: 0;
+      transform: translateX(3.15rem) scale(0.92);
+      clip-path: inset(0 0 0 12%);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(3.15rem) scale(1);
+      clip-path: inset(0 0 0 0);
+    }
+  }
+  @keyframes introLogoShift {
+    from {
+      transform: translateX(3.15rem) scale(1);
+    }
+    to {
+      transform: translateX(0) scale(1);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-splash {
+    display: none !important;
+  }
+}

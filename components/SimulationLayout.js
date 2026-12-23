@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLanguage } from "./LanguageContext";
+import ChapterJumpBar from "./ChapterJumpBar";
 import { findSimNeighbours } from "../data/topics";
 
 // The shared template for EVERY simulation page:
@@ -27,20 +28,29 @@ export default function SimulationLayout({
   // Look up the previous/next simulation from the current URL so students can
   // step through a paper without going back to the chapter list each time.
   const pathname = usePathname();
-  const { prev, next } = findSimNeighbours(pathname);
+  const { current, prev, next } = findSimNeighbours(pathname);
   const simTitle = (s) => (bn && s.title_bn ? s.title_bn : s.title);
 
   return (
     <article className="sim">
-      <nav className="breadcrumb">
-        <Link href="/">{bn ? "হোম" : "Home"}</Link>
-        {breadcrumb.map((b, i) => (
-          <span key={i}>
-            {" › "}
-            {b.href ? <Link href={b.href}>{b.label}</Link> : b.label}
-          </span>
-        ))}
-      </nav>
+      <div className="sim-topbar">
+        <nav className="breadcrumb" style={{ marginBottom: 0 }}>
+          <Link href="/">{bn ? "হোম" : "Home"}</Link>
+          {breadcrumb.map((b, i) => (
+            <span key={i}>
+              {" › "}
+              {b.href ? <Link href={b.href}>{b.label}</Link> : b.label}
+            </span>
+          ))}
+        </nav>
+        {current && (
+          <ChapterJumpBar
+            paper={current.paper}
+            activeSlug={current.chapter.slug}
+            collapsible
+          />
+        )}
+      </div>
 
       <h1 className="sim-title">{title}</h1>
 

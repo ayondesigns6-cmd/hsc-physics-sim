@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import TopicGrid from "./TopicGrid";
+import ChapterJumpBar from "./ChapterJumpBar";
 import { useLanguage } from "./LanguageContext";
 
 const bnNum = (n) => String(n).replace(/\d/g, (d) => "০১২৩৪৫৬৭৮৯"[d]);
@@ -33,6 +34,7 @@ export default function ChapterView({ paper, chapter }) {
         {" › "}
         {chapterName}
       </nav>
+      <ChapterJumpBar paper={paper} activeSlug={chapter.slug} />
       <h1 className="section-title" style={{ marginTop: 4 }}>
         {chapterName}
       </h1>

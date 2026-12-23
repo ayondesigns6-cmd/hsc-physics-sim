@@ -56,6 +56,11 @@ export default function Footer() {
                 Axiolab
               </a>
             </p>
+            <p className="footer-community" style={{ marginTop: 6, fontSize: "0.82rem", opacity: 0.85 }}>
+              {bn
+                ? "নতুন আপডেট ও সিমুলেশনের জন্য যুক্ত থাকো।"
+                : "Follow updates & new simulations."}
+            </p>
           </div>
         </div>
 

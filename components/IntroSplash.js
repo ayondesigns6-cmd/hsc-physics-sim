@@ -34,11 +34,11 @@ export default function IntroSplash() {
 
     const exitTimer = window.setTimeout(() => {
       setPhase("exiting");
-    }, 1450);
+    }, 3300);
 
     const doneTimer = window.setTimeout(() => {
       setPhase("hidden");
-    }, 1950);
+    }, 3800);
 
     const onKeyDown = (e) => {
       if (e.key === "Escape" || e.key === " " || e.key === "Enter") {
@@ -72,7 +72,7 @@ export default function IntroSplash() {
     >
       <div className="intro-lockup">
         <div className="intro-logo-wrap">
-          <Logo size={54} />
+          <Logo size={92} />
         </div>
         <span className="intro-wordmark">
           Phys
